@@ -1,6 +1,7 @@
 package juuxel.woodsandmires.item;
 
 import com.terraformersmc.terraform.boat.api.item.TerraformBoatItemHelper;
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
 import juuxel.woodsandmires.WoodsAndMires;
 import juuxel.woodsandmires.block.WamBlocks;
 import juuxel.woodsandmires.references.WamBlockItemIds;
@@ -37,9 +38,8 @@ public final class WamItems {
     private static Item.Properties boatSettings() {
         return new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1);
     }
-
     private static Item register(ResourceKey<Item> id, Function<Item.Properties, Item> function, Item.Properties settings) {
-        return Registry.register(BuiltInRegistries.ITEM, id, function.apply(settings.setId(id)));
+        return Registry.register(BuiltInRegistries.ITEM, id, TerraformPolymer.item(function.apply(settings.setId(id))));
     }
 
     private static Item register(ResourceKey<Item> id, Item.Properties settings) {

@@ -1,6 +1,8 @@
 package juuxel.woodsandmires.block;
 
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
 import juuxel.woodsandmires.feature.WamConfiguredFeatureKeys;
+import juuxel.woodsandmires.polymer.WoodsAndMiresPolymerBlockHelper;
 import juuxel.woodsandmires.references.WamBlockIds;
 import juuxel.woodsandmires.references.WamBlockItemIds;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -22,6 +24,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiFunction;
@@ -44,8 +47,8 @@ public final class WamBlocks {
     public static final Block PINE_HANGING_SIGN = register(WamBlockItemIds.PINE_HANGING_SIGN, copyWoodSettings(Blocks.OAK_HANGING_SIGN), settings -> new CeilingHangingSignBlock(WamWoodTypes.PINE, settings), null);
     public static final Block PINE_WALL_HANGING_SIGN = register(WamBlockIds.PINE_WALL_HANGING_SIGN, copyWoodSettings(Blocks.OAK_WALL_HANGING_SIGN).overrideLootTable(PINE_HANGING_SIGN.getLootTable()).overrideDescription(PINE_HANGING_SIGN.getDescriptionId()), settings -> new WallHangingSignBlock(WamWoodTypes.PINE, settings));
     // Supplier for same reason as above
-    public static final Block PINE_LEAVES = register(WamBlockItemIds.PINE_LEAVES, Blocks.leavesProperties(SoundType.GRASS), s -> new TintedParticleLeavesBlock(0.01f, s));
-    public static final Block PINE_SAPLING = register(WamBlockItemIds.PINE_SAPLING, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING), settings -> new SaplingBlock(new TreeGrower("pine", WeightedList.of(WamConfiguredFeatureKeys.PINE_FROM_SAPLING), WeightedList.of(), WeightedList.of(), WamConfiguredFeatureKeys.PINE_FROM_SAPLING), settings), fuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
+    public static final Block PINE_LEAVES = register(WamBlockItemIds.PINE_LEAVES, Blocks.leavesProperties(BlockSoundSets.GRASS), s -> new TintedParticleLeavesBlock(0.01f, s));
+    public static final Block PINE_SAPLING = register(WamBlockItemIds.PINE_SAPLING, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING), settings -> new SaplingBlock(new TreeGrower(WeightedList.of(WamConfiguredFeatureKeys.PINE_FROM_SAPLING), WeightedList.of(), WeightedList.of(), WamConfiguredFeatureKeys.PINE_FROM_SAPLING), settings), fuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
     public static final Block POTTED_PINE_SAPLING = register(WamBlockIds.POTTED_PINE_SAPLING, Blocks.flowerPotProperties(), settings -> new FlowerPotBlock(PINE_SAPLING, settings));
     public static final Block PINE_WOOD = register(WamBlockItemIds.PINE_WOOD, copyWoodSettings(Blocks.OAK_WOOD), RotatedPillarBlock::new, fuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
     public static final Block AGED_PINE_WOOD = register(WamBlockItemIds.AGED_PINE_WOOD, BlockBehaviour.Properties.ofFullCopy(PINE_WOOD)
@@ -105,17 +108,17 @@ public final class WamBlocks {
 
     private static Block register(ResourceKey<Block> id, BlockBehaviour.Properties settings, Function<BlockBehaviour.Properties, Block> block) {
         var val = block.apply(settings.setId(id));
-        return Registry.register(BuiltInRegistries.BLOCK, id, val);
+        return Registry.register(BuiltInRegistries.BLOCK, id, TerraformPolymer.block(id, val, WoodsAndMiresPolymerBlockHelper.INSTANCE));
     }
 
     private static Block register(BlockItemId id, BlockBehaviour.Properties settings, Function<BlockBehaviour.Properties, Block> block, @Nullable BiFunction<Block, Item.Properties, Item> item) {
-        var val = Registry.register(BuiltInRegistries.BLOCK, id.block(), block.apply(settings.setId(id.block())));
+        var val = Registry.register(BuiltInRegistries.BLOCK, id.block(), TerraformPolymer.block(id.block(), block.apply(settings.setId(id.block())), WoodsAndMiresPolymerBlockHelper.INSTANCE));
 
         if (item != null) {
-            Item registeredItem = Registry.register(BuiltInRegistries.ITEM, id.item(), item.apply(val, new Item.Properties()
+            Item registeredItem = Registry.register(BuiltInRegistries.ITEM, id.item(), TerraformPolymer.item(item.apply(val, new Item.Properties()
                 .setId(id.item())
                 .overrideDescription(val.getDescriptionId())
-            ));
+            )));
 
             if (registeredItem instanceof BlockItem blockItem) {
                 blockItem.registerBlocks(Item.BY_BLOCK, registeredItem);
@@ -143,6 +146,6 @@ public final class WamBlocks {
             .noCollision()
             .instabreak()
             .pushReaction(PushReaction.POPPED)
-            .sound(SoundType.GRASS);
+            .sound(BlockSoundSets.GRASS);
     }
 }

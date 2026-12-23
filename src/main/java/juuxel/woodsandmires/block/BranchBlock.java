@@ -40,7 +40,7 @@ public class BranchBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
 
         return super.getFluidState(state);

@@ -12,6 +12,6 @@ public final class WamWoodTypes {
     }
 
     private static WoodType register(String id, BlockSetType blockSetType) {
-        return WoodTypeBuilder.copyOf(WoodType.SPRUCE).register(WoodsAndMires.id(id), blockSetType);
+        return WoodTypeBuilder.copyOf(WoodType.SPRUCE).build(WoodsAndMires.id(id), blockSetType);
     }
 }

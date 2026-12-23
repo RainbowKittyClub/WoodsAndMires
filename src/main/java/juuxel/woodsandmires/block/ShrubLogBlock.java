@@ -53,7 +53,7 @@ public class ShrubLogBlock extends RotatedPillarBlock implements SimpleWaterlogg
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
 
         return super.getFluidState(state);
@@ -92,9 +92,9 @@ public class ShrubLogBlock extends RotatedPillarBlock implements SimpleWaterlogg
         if (!state.getValue(HAS_LEAVES) && stack.is(leaves.asItem())) {
             if (!world.isClientSide()) {
                 world.setBlockAndUpdate(pos, state.setValue(HAS_LEAVES, true));
-                var soundGroup = leaves.defaultBlockState().getSoundType();
+                var soundGroup = leaves.defaultBlockState().getSounds(world);
 
-                world.playSound(null, pos, soundGroup.getPlaceSound(), SoundSource.BLOCKS, (soundGroup.getVolume() + 1f) / 2f, soundGroup.getPitch() * 0.8f);
+                soundGroup.placeSound().ifPresent(sound -> world.playSound(null, pos, sound.value(), SoundSource.BLOCKS, (soundGroup.volume() + 1f) / 2f, soundGroup.pitch() * 0.8f));
                 return InteractionResult.CONSUME;
             }
 

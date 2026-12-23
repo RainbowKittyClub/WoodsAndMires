@@ -13,6 +13,8 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
@@ -43,8 +45,8 @@ public final class WamDev {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(literal("wam")
-                .then(literal("mark").requires(Commands.hasPermission(Commands.LEVEL_OWNERS)).executes(WamDev::mark))
-                .then(literal("recall").requires(Commands.hasPermission(Commands.LEVEL_OWNERS)).executes(WamDev::recall)));
+                .then(literal("mark").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER))).executes(WamDev::mark))
+                .then(literal("recall").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_OWNER))).executes(WamDev::recall)));
         });
     }
 

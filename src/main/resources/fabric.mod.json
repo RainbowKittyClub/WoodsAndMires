@@ -34,12 +34,14 @@
   ],
 
   "depends": {
-    "fabricloader": ">=0.14.21",
-    "fabric-api": "*",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.169.4",
     "fabric-biome-api-v1": ">=13.0.0",
-    "minecraft": ">=26.3"
-  },
-  "recommends": {
-    "terrablender": ">=3.0"
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "polymer-core": ">=0.19.1",
+    "polymer-blocks": ">=0.19.1",
+    "terraform-wood-api-v1": ">=18.0.0-rkc.2",
+    "terrablender": ">=26.3.0.0.10"
   }
 }

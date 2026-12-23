@@ -1,9 +1,10 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id "me.modmuss50.mod-publish-plugin" version "2.2.0"
     id 'maven-publish'
 }
 
+apply from: '../Terraform/polymer.gradle'
 version = "$project.mod_version+$project.minecraft_version"
 group = project.maven_group
 
@@ -48,13 +49,11 @@ dependencies {
     // Fabric API. This is technically optional, but you probably want it anyway.
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    implementation("com.terraformersmc.terraform-api:terraform-wood-api-v1:${project.terraform_api_version}")
+    include(implementation("com.terraformersmc.terraform-api:terraform-wood-api-v1:${project.terraform_api_version}"))
+    include(implementation("com.terraformersmc.terraform-api:terraform-position-data-api-v1:${project.terraform_api_version}"))
 
     implementation "com.github.glitchfiend:TerraBlender-fabric:$project.terrablender_version"
     implementation include("com.typesafe:config:$project.typesafe_config_version")
-
-    implementation "eu.pb4:polymer-resource-pack:$project.polymer_version"
-    implementation "eu.pb4:polymer-resource-pack-extras:$project.polymer_version"
 
     // Used for sorting features in the data generator
     implementation "org.jgrapht:jgrapht-core:$project.jgrapht_version"

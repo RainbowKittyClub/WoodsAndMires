@@ -1,11 +1,11 @@
 package juuxel.woodsandmires.item;
 
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
 import juuxel.woodsandmires.WoodsAndMires;
 import juuxel.woodsandmires.block.WamBlocks;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -83,7 +83,7 @@ public final class WamItemGroups {
             entries.accept(WamItems.PINE_CONE_JAM);
         });
 
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ITEM_GROUP, FabricCreativeModeTab.builder()
+        TerraformPolymer.creativeTab(ITEM_GROUP, FabricCreativeModeTab.builder()
             .title(Component.literal("Woods and Mires"))
             .icon(() -> WamBlocks.PINE_SAPLING.asItem().getDefaultInstance())
             .displayItems((context, entries) -> {

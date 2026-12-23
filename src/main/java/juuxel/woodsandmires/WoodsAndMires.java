@@ -1,5 +1,6 @@
 package juuxel.woodsandmires;
 
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
 import juuxel.woodsandmires.biome.WamBiomeModifications;
 import juuxel.woodsandmires.block.WamBlockSetTypes;
 import juuxel.woodsandmires.block.WamBlocks;
@@ -23,6 +24,7 @@ public final class WoodsAndMires implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        TerraformPolymer.assets(ID);
         WamConfig.load();
         WamBlockSetTypes.init();
         WamWoodTypes.init();
